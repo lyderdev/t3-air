@@ -1,0 +1,1572 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"
+  />
+  <title>T3 Air · Free, open-source cloud tools for T3 Code</title>
+  <meta
+    name="description"
+    content="Run coding tasks in parallel on Modal or Boat and bring the changes back to your Mac. Air is free. Modal Starter includes $30 a month in compute."
+  />
+  <link rel="canonical" href="https://t3-air.pages.dev/" />
+  <!-- Both modes open on the same navy sky. -->
+  <meta
+    name="theme-color"
+    media="(prefers-color-scheme: light)"
+    content="#071650"
+  />
+  <meta
+    name="theme-color"
+    media="(prefers-color-scheme: dark)"
+    content="#071650"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="T3 Air" />
+  <meta property="og:url" content="https://t3-air.pages.dev/" />
+  <meta property="og:title" content="T3 Air · Cloud agents for T3 Code" />
+  <meta
+    property="og:description"
+    content="Run tasks in parallel and bring the changes home. Air is free and open source. Modal Starter includes $30/month in compute. Model APIs cost extra."
+  />
+  <meta
+    property="og:image"
+    content="https://t3-air.pages.dev/t3-air-card.png"
+  />
+  <meta property="og:image:width" content="1440" />
+  <meta property="og:image:height" content="720" />
+  <meta property="og:image:type" content="image/png" />
+  <meta
+    property="og:image:alt"
+    content="A paper plane above the clouds. T3 Air brings cloud agents to T3 Code. Modal Starter includes $30 a month in free compute."
+  />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="T3 Air · Cloud agents for T3 Code" />
+  <meta
+    name="twitter:description"
+    content="Free and open source. Modal Starter includes $30/month in compute. Model APIs cost extra."
+  />
+  <meta
+    name="twitter:image"
+    content="https://t3-air.pages.dev/t3-air-card.png"
+  />
+  <meta
+    name="twitter:image:alt"
+    content="T3 Air paper plane over the clouds. Free, open-source cloud tools for T3 Code."
+  />
+  <style>
+    :root {
+      --ink: #0a1a4f;
+      --deep: #071650;
+      --cobalt: #1746d1;
+      --board: #0d0f14;
+      --ivory: #f3eedb;
+      --amber: #ffb81c;
+      --slate: #3d4e75;
+      --display:
+        "DIN Condensed", "Avenir Next Condensed", "Arial Narrow",
+        "Roboto Condensed", Impact, sans-serif;
+      --body: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+      --edge: max(
+        16px,
+        env(safe-area-inset-left, 0px),
+        env(safe-area-inset-right, 0px)
+      );
+    }
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--slate);
+      font: 17px/1.5 var(--body);
+      -webkit-font-smoothing: antialiased;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    :focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 3px;
+    }
+    .w {
+      width: min(1060px, 100% - 2 * var(--edge));
+      margin-inline: auto;
+    }
+
+    /* Sky */
+    main {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: 96px;
+      background: linear-gradient(
+        180deg,
+        var(--deep) 0,
+        #0d2fa3 190px,
+        #1a52e0 420px,
+        #3f83f5 640px,
+        #78adfc 100%
+      );
+    }
+    .grain,
+    .clouds,
+    .air {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      pointer-events: none;
+    }
+    .grain {
+      top: 0;
+      height: 100%;
+      z-index: -1;
+      opacity: 0.2;
+      mix-blend-mode: soft-light;
+      will-change: transform;
+    }
+    .clouds {
+      bottom: 0;
+      height: 430px;
+      z-index: -2;
+    }
+    .air {
+      top: 0;
+      height: 100%;
+      z-index: 1;
+    }
+    .air path.trail {
+      fill: none;
+      stroke: #fff;
+      stroke-width: 2;
+      stroke-linecap: round;
+      opacity: 0.8;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      height: 84px;
+      color: #dbe6ff;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      nav a:hover {
+        color: #fff;
+      }
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-right: auto;
+      color: #fff;
+      font: 700 30px/1 var(--display);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .logo span {
+      padding-top: 0.2em;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+      border: 1.5px solid #fff;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--cobalt);
+      font: 600 15px/1.2 var(--body);
+      cursor: pointer;
+      transition:
+        transform 0.2s,
+        background 0.2s;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+    }
+    .btn.ghost {
+      background: transparent;
+      color: #fff;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .btn.ghost:hover {
+        background: #ffffff1f;
+      }
+    }
+    nav .btn {
+      padding: 10px 16px;
+      font-size: 14px;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      nav .btn:hover {
+        color: var(--cobalt);
+      }
+    }
+
+    .intro {
+      padding: 44px 0 46px;
+      color: #fff;
+    }
+    h1 {
+      margin: 0;
+      font: 700 min(14.6vw, 170px) / 0.86 var(--display);
+      text-transform: uppercase;
+      animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    h1 i {
+      display: inline-block;
+      font-style: normal;
+      transform: skewX(-11deg);
+      transform-origin: bottom left;
+    }
+    .lede {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-top: 6px;
+      animation: rise 0.9s 0.12s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .lede p {
+      max-width: 440px;
+      margin: 0;
+      color: #e3ecff;
+      font-size: 19px;
+      line-height: 1.45;
+      text-wrap: pretty;
+    }
+    .lede p small {
+      display: block;
+      margin-top: 12px;
+      color: #b9cdfb;
+      font-size: 14px;
+    }
+    .lede small strong {
+      color: white;
+      font-weight: 600;
+    }
+    .cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(26px);
+      }
+    }
+
+    /* Board */
+    .board {
+      position: relative;
+      z-index: 2;
+      padding: 20px 22px 18px;
+      border: 1px solid #2a2f3b;
+      border-radius: 20px;
+      background: var(--board);
+      box-shadow:
+        inset 0 1px 0 #ffffff14,
+        0 46px 80px -34px #071650b3,
+        0 10px 24px -12px #07165066;
+      scroll-margin-top: 20px;
+      animation: rise 0.9s 0.24s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .c {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 0.24em;
+      border-radius: 3px;
+      background: linear-gradient(
+        #252a36 0 48%,
+        #07080b 48% 52%,
+        #1b1f29 52% 100%
+      );
+      color: var(--ivory);
+      font-family: var(--display);
+      font-weight: 700;
+      line-height: 1;
+      white-space: pre;
+      overflow: hidden;
+    }
+    .flaps {
+      display: flex;
+      gap: 2px;
+      --w: 22px;
+    }
+    .flaps .c {
+      width: var(--w);
+      height: calc(var(--w) * 1.5);
+      font-size: calc(var(--w) * 1.3);
+    }
+    .clock {
+      --w: 17px;
+    }
+    .clock .c {
+      color: var(--amber);
+    }
+    .tabs {
+      display: flex;
+      gap: 2px;
+      margin-left: auto;
+      padding: 3px;
+      border-radius: 999px;
+      background: #1b1f29;
+    }
+    .tabs button {
+      padding: 8px 15px;
+      border: 0;
+      border-radius: 999px;
+      background: none;
+      color: #a3acbf;
+      font: 600 14px/1.2 var(--body);
+      cursor: pointer;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .tabs button:hover {
+        color: #fff;
+      }
+    }
+    .tabs button[aria-pressed="true"] {
+      background: var(--ivory);
+      color: var(--board);
+    }
+    .ask {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin: 0 0 18px;
+      padding: 13px 16px;
+      border: 1px solid #262b36;
+      border-radius: 14px;
+      background: #161a22;
+      color: var(--ivory);
+      font-size: 17px;
+      line-height: 1.4;
+      text-wrap: pretty;
+    }
+    .ask b {
+      flex: none;
+      color: #7f899e;
+      font: 600 11px/1 var(--body);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .ask kbd {
+      display: inline-block;
+      margin-right: 3px;
+      padding: 1px 11px;
+      border: 1px solid #3a4152;
+      border-radius: 999px;
+      background: #1f2430;
+      font: 600 14px/1.3 var(--body);
+      white-space: nowrap;
+    }
+    .cols,
+    .row {
+      display: grid;
+      grid-template-columns: repeat(49, 1fr);
+      gap: 2px;
+    }
+    .cols {
+      margin-bottom: 7px;
+      color: #7f899e;
+      font: 600 11px/1 var(--body);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .cols span:nth-child(1) {
+      grid-column: 1 / 4;
+    }
+    .cols span:nth-child(2) {
+      grid-column: 4 / 31;
+    }
+    .cols span:nth-child(3) {
+      grid-column: 32 / 40;
+    }
+    .cols span:nth-child(4) {
+      grid-column: 41 / 50;
+    }
+    .rows {
+      container-type: inline-size;
+    }
+    .row + .row {
+      margin-top: 7px;
+    }
+    .row .c {
+      grid-row: 1;
+      grid-column: var(--d);
+      aspect-ratio: 5 / 8;
+      font-size: 2.5cqw;
+    }
+    .row .c.s {
+      color: var(--amber);
+      transition: color 0.3s;
+    }
+    .row[data-on] .c.s {
+      color: #8ce0a4;
+    }
+    .caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid #262b36;
+    }
+    .caption h3 {
+      margin: 0;
+      color: var(--ivory);
+      font: 600 19px/1.3 var(--body);
+    }
+    .caption p {
+      margin: 3px 0 0;
+      color: #a3acbf;
+      font-size: 15px;
+    }
+    .caption small {
+      display: block;
+      margin-top: 8px;
+      color: #7f899e;
+      font-size: 13px;
+    }
+    .act {
+      flex: none;
+      min-width: 190px;
+      padding: 13px 20px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--amber);
+      color: #17120a;
+      font: 600 15px/1.2 var(--body);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .act:hover {
+        transform: translateY(-2px);
+      }
+    }
+    .act[data-done] {
+      background: #262b36;
+      color: var(--ivory);
+    }
+    .sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    /* Questions */
+    .faq {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 48px;
+      padding: 56px 0 84px;
+    }
+    .faq h2 {
+      position: sticky;
+      top: 28px;
+      align-self: start;
+      margin: 0;
+      color: var(--ink);
+      font: 700 clamp(56px, 7.4vw, 96px) / 0.88 var(--display);
+      text-transform: uppercase;
+    }
+    details {
+      padding: 20px 0;
+      border-top: 1px solid #d5e0f2;
+    }
+    details:last-child {
+      border-bottom: 1px solid #d5e0f2;
+    }
+    summary {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      list-style: none;
+      color: var(--ink);
+      font: 600 20px/1.3 var(--body);
+      cursor: pointer;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    summary::after {
+      content: "+";
+      color: var(--cobalt);
+      font: 400 26px/0.8 var(--body);
+      transition: transform 0.2s;
+    }
+    details[open] summary::after {
+      transform: rotate(45deg);
+    }
+    details p {
+      max-width: 54ch;
+      margin: 10px 0 0;
+      font-size: 16px;
+    }
+    details a {
+      color: var(--cobalt);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 24px 0 calc(40px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid #d5e0f2;
+      color: #5a6a8f;
+      font-size: 14px;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      footer a:hover {
+        color: var(--cobalt);
+      }
+    }
+
+    /* Setup replaces the demo in place, including in the T3 panel. */
+    .installing main {
+      min-height: 100svh;
+      padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+    }
+    .installing
+      :is(.intro, .board, .air, .faq, footer, nav > a:not(.logo, .back)),
+    html:not(.installing) .setup,
+    html:not(.installing) .back,
+    [hidden] {
+      display: none !important;
+    }
+    .inside nav {
+      padding-right: 36px;
+    }
+    .setup h2:focus {
+      outline: none;
+    }
+    .back {
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+    }
+    .setup {
+      width: min(516px, 100% - 2 * var(--edge));
+      margin: clamp(12px, 7svh, 85px) auto 0;
+      padding: clamp(20px, 5vw, 36px);
+      border-radius: 24px;
+      background: white;
+      box-shadow: 0 24px 70px #00155445;
+      overflow-wrap: anywhere;
+      font-size: 16px;
+    }
+    .setup h2 {
+      margin: 0;
+      font: 700 clamp(28px, 5vw, 36px)/1.1 var(--body);
+      letter-spacing: -0.035em;
+      color: var(--ink);
+    }
+    .setup p {
+      margin: 10px 0 20px;
+    }
+    #prompt {
+      border: 1px solid #d5e0f6;
+      background: #f3f7ff;
+      padding: 16px 18px;
+      border-radius: 14px;
+      color: var(--ink);
+      font: 500 15px/1.5 var(--body);
+      user-select: all;
+      -webkit-user-select: all;
+      white-space: pre-wrap;
+    }
+    .setup .btn {
+      width: 100%;
+      background: var(--cobalt);
+      color: white;
+      border: none;
+      margin-top: 16px;
+      gap: 9px;
+      font-size: 16px;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .setup .btn:hover {
+        background: #1037af;
+      }
+    }
+    .setup .btn.done {
+      background: #11654f;
+    }
+    .setup p[role="status"] {
+      font-size: 15px;
+      margin: 12px 0 0;
+    }
+    .setup p:empty {
+      display: none;
+    }
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      margin-top: 22px;
+      font-size: 14px;
+    }
+    .options a,
+    .options button {
+      font: inherit;
+      font-weight: 600;
+      color: var(--cobalt);
+      background: none;
+      padding: 0;
+      border: none;
+      cursor: pointer;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .options :is(a, button):hover,
+      .back:hover {
+        text-decoration: underline;
+      }
+    }
+    @media (max-height: 720px) {
+      .setup {
+        margin-top: 0;
+        padding-block: 22px;
+      }
+    }
+    @media (max-width: 820px) {
+      body {
+        font-size: 16px;
+      }
+      main {
+        padding-bottom: 64px;
+        background: linear-gradient(
+          180deg,
+          var(--deep) 0,
+          #0d2fa3 150px,
+          #1a52e0 420px,
+          #3f83f5 620px,
+          #78adfc 100%
+        );
+      }
+      nav {
+        height: 68px;
+        gap: 14px;
+      }
+      nav > a:not(.btn, .logo, .back) {
+        display: none;
+      }
+      .intro {
+        padding: 26px 0 34px;
+      }
+      .lede {
+        display: block;
+        margin-top: 12px;
+      }
+      .lede p {
+        font-size: 17px;
+      }
+      .cta {
+        margin-top: 22px;
+      }
+      .cta .btn {
+        flex: 1;
+        padding-inline: 12px;
+        white-space: nowrap;
+      }
+      .board {
+        padding: 14px 14px 16px;
+        border-radius: 16px;
+      }
+      .bar {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .flaps {
+        --w: 17px;
+      }
+      .clock {
+        --w: 14px;
+      }
+      .tabs {
+        order: 3;
+        width: 100%;
+        margin: 0;
+      }
+      .tabs button {
+        flex: 1;
+        padding-inline: 6px;
+      }
+      .ask {
+        display: block;
+        margin-bottom: 14px;
+        padding: 11px 13px;
+        font-size: 16px;
+      }
+      .ask b {
+        display: block;
+        margin-bottom: 7px;
+      }
+      .cols {
+        display: none;
+      }
+      .row {
+        grid-template-columns: repeat(27, 1fr);
+        gap: 3px 1px;
+      }
+      .row + .row {
+        margin-top: 13px;
+      }
+      .row .c {
+        grid-row: var(--r);
+        grid-column: var(--m);
+        font-size: 4.5cqw;
+        border-radius: 2px;
+      }
+      .caption {
+        display: block;
+        margin-top: 18px;
+      }
+      .act {
+        width: 100%;
+        margin-top: 16px;
+      }
+      .faq {
+        display: block;
+        padding: 28px 0 56px;
+      }
+      .faq h2 {
+        position: static;
+        margin-bottom: 22px;
+      }
+      summary {
+        font-size: 18px;
+      }
+    }
+    /* Give taps feedback without a persistent hover or a second tap delay.
+       Keep the handoff URL and the prompt selectable. */
+    :is(button, a, summary) {
+      touch-action: manipulation;
+    }
+    :is(button, .btn, .back, summary) {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    :is(button, a, summary):active {
+      opacity: 0.76;
+    }
+    :is(button, .btn):active {
+      transform: scale(0.97);
+      transition: transform 110ms ease-out;
+    }
+    @media (any-pointer: coarse) {
+      .tabs button,
+      nav .btn,
+      .back,
+      .options a,
+      footer a {
+        min-height: 44px;
+        align-content: center;
+      }
+      details {
+        padding-block: 0;
+      }
+      summary {
+        padding-block: 18px;
+      }
+      details p {
+        margin: 0 0 18px;
+      }
+      .tabs button {
+        white-space: nowrap;
+        padding-inline: 5px;
+      }
+    }
+    @media (max-width: 360px) {
+      .tabs button {
+        font-size: 13px;
+      }
+      .cta .btn {
+        flex-basis: 100%;
+      }
+      .clock {
+        display: none;
+      }
+      nav .btn {
+        padding-inline: 10px;
+      }
+      .logo {
+        font-size: 25px;
+        gap: 5px;
+      }
+      footer {
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
+    #handoff-url {
+      user-select: all;
+      -webkit-user-select: all;
+      text-align: center;
+      padding: 14px 8px;
+      background: #edf3ff;
+      color: var(--ink);
+      border-radius: 12px;
+      font: 600 15px/1.5 var(--body);
+    }
+    #handoff .secondary {
+      background: #edf3ff;
+      color: var(--cobalt);
+      margin-top: 10px;
+    }
+    #show-prompt {
+      background: transparent;
+      color: var(--cobalt);
+      font: 600 15px var(--body);
+      border: none;
+      min-height: 44px;
+      width: 100%;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+
+  <main>
+    <svg class="grain" aria-hidden="true">
+      <filter id="grain">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency=".85"
+          numOctaves="2"
+          stitchTiles="stitch"
+        />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#grain)" />
+    </svg>
+    <svg
+      class="clouds"
+      viewBox="0 0 1400 400"
+      preserveAspectRatio="xMidYMax slice"
+      aria-hidden="true"
+    >
+      <filter id="soft" x="-20%" y="-60%" width="140%" height="220%">
+        <feGaussianBlur stdDeviation="13" />
+      </filter>
+      <g filter="url(#soft)" fill="#fff">
+        <g opacity=".55">
+          <ellipse cx="60" cy="215" rx="170" ry="60" />
+          <ellipse cx="300" cy="180" rx="130" ry="50" />
+          <ellipse cx="700" cy="200" rx="200" ry="55" />
+          <ellipse cx="1100" cy="170" rx="150" ry="55" />
+          <ellipse cx="1350" cy="205" rx="170" ry="62" />
+        </g>
+        <ellipse cx="0" cy="285" rx="160" ry="55" />
+        <ellipse cx="190" cy="265" rx="110" ry="45" />
+        <ellipse cx="420" cy="300" rx="190" ry="50" />
+        <ellipse cx="760" cy="290" rx="220" ry="50" />
+        <ellipse cx="1050" cy="300" rx="180" ry="48" />
+        <ellipse cx="1240" cy="262" rx="115" ry="46" />
+        <ellipse cx="1400" cy="285" rx="150" ry="56" />
+        <rect x="-60" y="310" width="1520" height="140" />
+      </g>
+    </svg>
+    <svg class="air" aria-hidden="true">
+      <defs>
+        <g id="dart">
+          <path fill="#fff" d="M38 0-30-24-17-2Z" />
+          <path fill="#d6e4ff" d="M38 0-30 24-17 2Z" />
+          <path fill="#8fb1f3" d="M38 0-17-2-25 0-17 2Z" />
+        </g>
+      </defs>
+    </svg>
+
+    <nav class="w">
+      <a class="logo" href="#" aria-label="T3 Air"
+        ><svg width="34" viewBox="0 0 40 40" aria-hidden="true">
+          <path fill="#fff" d="M1 17 39 3 26 38 16 24Z" />
+          <path fill="#a9c6ff" d="M16 24 39 3 12 22 11 33Z" />
+          <path fill="#5f8df0" d="M16 24 11 33 20 29Z" /></svg
+        ><span>T3 Air</span></a
+      >
+      <a href="#demo">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="#setup" class="btn">Add into T3Code</a>
+      <a class="back" href="#">← Back</a>
+    </nav>
+    <section class="setup" aria-labelledby="setup-title">
+      <h2 id="setup-title" tabindex="-1">Set up T3 Air</h2>
+      <p class="instructions">
+        Copy this prompt into a local T3 Code chat on your Mac and send it. Your
+        agent will check what’s installed and ask before making changes.
+      </p>
+      <div id="handoff" hidden>
+        <div id="handoff-url" tabindex="0"></div>
+        <button id="share-link" class="btn">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2" />
+          </svg>
+          Share setup link
+        </button>
+        <button id="copy-link" class="btn">Copy setup link</button>
+        <p id="link-status" role="status"></p>
+        <button
+          id="show-prompt"
+          aria-controls="prompt-tools"
+          aria-expanded="false"
+        >
+          Show setup prompt
+        </button>
+      </div>
+      <div id="prompt-tools">
+        <div
+          id="prompt"
+          tabindex="0"
+          role="group"
+          aria-label="Setup prompt"
+        ></div>
+        <button class="btn" id="copy-setup">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <rect x="8" y="8" width="13" height="13" rx="3" />
+            <path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2" />
+          </svg>
+          Copy setup prompt
+        </button>
+        <button class="btn" id="draft-setup" hidden>Draft in T3 →</button>
+        <p role="status" id="setup-status"></p>
+      </div>
+      <div class="options">
+        <a id="download" href="./t3-air-source.zip" download
+          >Download source (.zip)</a
+        >
+        <a id="open-air" href="http://127.0.0.1:4317/"
+          >Already installed? Open Air ↗</a
+        >
+      </div>
+    </section>
+
+    <header class="intro w">
+      <h1>Give your agents<br />room to <i>fly.</i></h1>
+      <div class="lede">
+        <p>
+          Send work from T3 Code to Modal or Boat. Run tasks in parallel and
+          bring the changes back to your Mac.
+          <small
+            ><strong>Air is free and open source.</strong> Modal Starter
+            includes <strong>$30/month in free compute.</strong> Model APIs cost
+            extra.</small
+          >
+        </p>
+        <div class="cta">
+          <a href="#setup" class="btn">Add into T3Code</a>
+          <a href="#demo" class="btn ghost">Try the demo ↓</a>
+        </div>
+      </div>
+    </header>
+
+    <section id="demo" class="board w" aria-label="Interactive example">
+      <div class="bar">
+        <div class="flaps title" aria-hidden="true"></div>
+        <div class="tabs">
+          <button aria-pressed="true">In parallel</button>
+          <button aria-pressed="false">Hand off</button>
+          <button aria-pressed="false">Bring back</button>
+        </div>
+        <div class="flaps clock" aria-hidden="true"></div>
+      </div>
+      <p class="ask"><b></b><span></span></p>
+      <div class="cols" aria-hidden="true">
+        <span>No</span><span>Task</span><span>Where</span><span>Status</span>
+      </div>
+      <div class="rows" aria-hidden="true"></div>
+      <p class="sr" aria-live="polite"></p>
+      <div class="caption">
+        <div>
+          <h3></h3>
+          <p></p>
+          <small>This is a demo. Nothing starts from this page.</small>
+        </div>
+        <button class="act"></button>
+      </div>
+    </section>
+  </main>
+
+  <section id="faq" class="faq w">
+    <h2>Before you launch</h2>
+    <div>
+      <details open>
+        <summary>What does it cost?</summary>
+        <p>
+          Air is free and open source. Cloud and model providers bill you
+          directly.
+          <a href="https://modal.com/pricing" target="_blank" rel="noreferrer"
+            >Modal Starter</a
+          >
+          includes $30 a month in free compute. You pay for compute beyond that
+          amount. Modal bills Model API tokens from the first request, including
+          Kimi K3. Use your own Codex or Claude Code plan to work within its
+          limits, on your Mac or in the cloud.
+        </p>
+      </details>
+      <details>
+        <summary>How do I connect T3 Code?</summary>
+        <p>
+          Choose <a href="#setup">Add into T3Code</a> and send the setup prompt
+          to your agent on your Mac. Then say “Use Air” and describe your goal
+          in chat. Review the tasks above the message box and approve when
+          you’re ready.
+        </p>
+      </details>
+      <details>
+        <summary>Can I chat with the agent from my phone?</summary>
+        <p>
+          Yes. In T3 Code, open Air → Workspaces → Chat. In a Modal cloud chat,
+          choose On phone and scan the one-time QR code. Keep the code private.
+          It gives your phone access to the whole workspace. Your phone talks to
+          the cloud computer directly, so this works while your Mac sleeps.
+          Phone chat works with Modal. It isn’t available for Boat or for tasks
+          that use your plan from your Mac.
+        </p>
+      </details>
+      <details>
+        <summary>Can I close my laptop?</summary>
+        <p>
+          Yes. Once a cloud task starts, it runs until its computer stops. To
+          use your Codex or Claude Code plan with your laptop closed, open Air →
+          Settings → Keep working when your Mac is off and connect it once.
+          Without that, tasks that use your plan and the Boat tunnel need your
+          Mac awake. Save your work before a Modal computer stops.
+        </p>
+      </details>
+      <details>
+        <summary>Where do I sign in to my agent?</summary>
+        <p>
+          Air uses the Codex or Claude Code sign-in you already have in T3 Code.
+          To keep agents running while your Mac sleeps or goes offline, open Air
+          → Settings → Keep working when your Mac is off and connect each agent
+          once in your browser. This adds a separate sign-in for the cloud and
+          leaves your Mac’s sign-in as it is. It works with Modal. Kimi K3 on
+          Modal also runs without your Mac. Your cloud provider bills for
+          compute.
+        </p>
+      </details>
+    </div>
+  </section>
+  <footer class="w">
+    <span>T3 Air · Independent project for T3 Code</span>
+    <a href="#setup">Add into T3Code</a>
+  </footer>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const embedded =
+      parent !== window &&
+      location.hostname === "127.0.0.1" &&
+      location.pathname === "/welcome";
+    const copySetup = $("#copy-setup"),
+      draftSetup = $("#draft-setup");
+    const promptBox = $("#prompt"),
+      setupStatus = $("#setup-status");
+    const source =
+      location.protocol === "file:"
+        ? "Use the t3-air-source.zip I downloaded."
+        : "If needed, download " +
+          $("#download").href +
+          " and inspect the source.";
+    promptBox.textContent =
+      "Set up T3 Air on this Mac. Check what’s installed first. " +
+      source +
+      " Follow SETUP.md to add Air to T3 Code and enable agent tools. Ask before making changes. Verify setup and help me connect Modal. Don’t launch a workspace.";
+    if (location.hostname === "127.0.0.1" && location.pathname === "/welcome")
+      $("#open-air").href = "/";
+    if (location.protocol === "file:")
+      $(".instructions").textContent =
+        "Download the source ZIP below. Then copy this prompt into a local T3 Code chat on your Mac and send it.";
+    if (embedded) {
+      document.documentElement.classList.add("inside");
+      $("#open-air").textContent = "Open Air →";
+      $(".instructions").textContent =
+        "Air is already open in T3 Code. Ask your agent to check the installation and finish connecting your account. Review the draft before sending.";
+      draftSetup.hidden = false;
+      copySetup.hidden = true;
+      draftSetup.onclick = () => {
+        parent.postMessage(
+          { type: "air-draft", text: promptBox.textContent },
+          "*",
+        );
+      };
+      window.addEventListener("message", (e) => {
+        if (
+          e.source !== parent ||
+          !["t3code://app", "t3code-dev://app", location.origin].includes(
+            e.origin,
+          ) ||
+          e.data?.type !== "air-copy"
+        )
+          return;
+        draftSetup.hidden = true;
+        copySetup.hidden = false;
+        setupStatus.textContent =
+          "Your draft is safe. Copy the prompt into an empty chat instead.";
+        copySetup.focus();
+      });
+    }
+    // Offer a handoff on touch devices while keeping the full prompt accessible.
+    const handoff =
+      !embedded &&
+      location.protocol === "https:" &&
+      matchMedia("(any-pointer: coarse)").matches;
+    if (handoff) {
+      const url = new URL("#setup", $('link[rel="canonical"]').href).href;
+      const share = $("#share-link"),
+        copy = $("#copy-link"),
+        status = $("#link-status");
+      const address = $("#handoff-url"),
+        toggle = $("#show-prompt"),
+        tools = $("#prompt-tools");
+      $("#setup-title").textContent = "Continue on your Mac";
+      $(".instructions").textContent =
+        "T3 Air runs on macOS. Open this link on your Mac, then send the setup prompt to your T3 Code agent.";
+      $("#handoff").hidden = false;
+      tools.hidden = $(".options").hidden = true;
+      address.textContent = url;
+      share.hidden = typeof navigator.share !== "function";
+      if (!share.hidden) copy.classList.add("secondary");
+      share.onclick = async () => {
+        status.textContent = "";
+        try {
+          await navigator.share({ title: "Set up T3 Air", url });
+        } catch (error) {
+          if (error.name !== "AbortError")
+            status.textContent =
+              "Sharing isn’t available here. Copy the link instead.";
+        }
+      };
+      copy.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(url);
+          status.textContent = "Link copied. Open it on your Mac.";
+        } catch {
+          address.focus();
+          getSelection().selectAllChildren(address);
+          status.textContent = "Touch and hold the link above to copy it.";
+        }
+      };
+      toggle.onclick = () => {
+        tools.hidden = !tools.hidden;
+        toggle.setAttribute("aria-expanded", String(!tools.hidden));
+        toggle.textContent = tools.hidden
+          ? "Show setup prompt"
+          : "Hide setup prompt";
+        if (!tools.hidden) tools.scrollIntoView({ block: "nearest" });
+      };
+    }
+    copySetup.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(promptBox.textContent);
+        copySetup.textContent = "✓ Copied";
+        copySetup.classList.add("done");
+        setupStatus.textContent =
+          "In T3 Code, open a local chat, paste with ⌘V and send. After setup, say “Use Air” and describe your goal in chat.";
+      } catch {
+        copySetup.classList.remove("done");
+        copySetup.textContent = "Copy setup prompt";
+        promptBox.focus();
+        getSelection().selectAllChildren(promptBox);
+        setupStatus.textContent = handoff
+          ? "Touch and hold the prompt to copy it."
+          : "Copy the selected prompt with ⌘C, then paste it into T3 Code and send.";
+      }
+    };
+    const copyLabel = copySetup.innerHTML;
+    let opener;
+    for (const link of document.querySelectorAll('a[href="#setup"]'))
+      link.addEventListener("click", () => {
+        opener = link;
+      });
+    function setupView() {
+      const active = location.hash === "#setup";
+      const root = document.documentElement;
+      const wasOpen = root.classList.contains("installing");
+      root.classList.toggle("installing", active);
+      if (active) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+        $("#setup-title").focus({ preventScroll: true });
+      } else if (wasOpen) {
+        copySetup.classList.remove("done");
+        copySetup.innerHTML = copyLabel;
+        $("#link-status").textContent = "";
+        setupStatus.textContent = "";
+        copySetup.hidden = embedded;
+        draftSetup.hidden = !embedded;
+        (opener || $(".cta a")).focus({ preventScroll: true });
+      }
+    }
+    $(".back").onclick = (e) => {
+      e.preventDefault();
+      if (opener) history.back();
+      else {
+        history.replaceState(null, "", location.pathname + location.search);
+        setupView();
+      }
+    };
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && location.hash === "#setup") {
+        e.preventDefault();
+        $(".back").click();
+      }
+    });
+    window.addEventListener("hashchange", setupView);
+    setupView();
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Split-flap cells: every character rolls through the drum until it lands.
+    const DRUM = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:";
+    const rolling = new Set();
+    let ticking = false;
+    function cells(host, count, place) {
+      return Array.from({ length: count }, (_, k) => {
+        const el = document.createElement("span");
+        el.className = "c";
+        el.textContent = " ";
+        place?.(el, k);
+        host.append(el);
+        return { el, i: 0, t: 0, at: 0 };
+      });
+    }
+    function write(group, text, delay = 0) {
+      const padded = text.toUpperCase().padEnd(group.length);
+      const now = performance.now();
+      group.forEach((c, k) => {
+        c.t = Math.max(0, DRUM.indexOf(padded[k]));
+        const gap = (c.t - c.i + DRUM.length) % DRUM.length;
+        if (still || !gap) {
+          rolling.delete(c);
+          c.i = c.t;
+          c.el.textContent = DRUM[c.t];
+          return;
+        }
+        const turns = Math.min(gap, 5 + Math.floor(Math.random() * 9));
+        c.i = (c.t - turns + DRUM.length) % DRUM.length;
+        c.at = now + delay + k * 13;
+        rolling.add(c);
+      });
+      if (rolling.size && !ticking) {
+        ticking = true;
+        requestAnimationFrame(tick);
+      }
+    }
+    function tick(now) {
+      for (const c of rolling) {
+        if (now < c.at) continue;
+        c.i = (c.i + 1) % DRUM.length;
+        c.el.textContent = DRUM[c.i];
+        c.at = now + 28 + Math.random() * 16;
+        if (c.i === c.t) {
+          rolling.delete(c);
+          c.el.animate([{ transform: "scaleY(.6)" }, { transform: "none" }], {
+            duration: 130,
+            easing: "ease-out",
+          });
+        }
+      }
+      if (rolling.size) requestAnimationFrame(tick);
+      else ticking = false;
+    }
+
+    // Paper planes fly between the board and the sky.
+    const NS = "http://www.w3.org/2000/svg";
+    const air = $(".air");
+    function fly(inbound, at, { ms = 2300, delay = 0, lift = 0 } = {}) {
+      if (still) return;
+      const sky = air.getBoundingClientRect();
+      const board = $(".board").getBoundingClientRect();
+      const W = sky.width;
+      const x = board.left - sky.left + board.width * at;
+      const y = board.top - sky.top + 30;
+      const top = Math.max(50, y - 430) - lift;
+      const d = inbound
+        ? `M-140 ${top}C${W * 0.3} ${top - 20} ${x - 50} ${y - 260} ${x} ${y}`
+        : `M${x} ${y}C${x + 30} ${y - 230} ${x + (W - x) * 0.6} ${top + 10} ${W + 140} ${top}`;
+      launch(d, { ms, delay, ease: inbound ? "out" : "in" });
+    }
+    function launch(d, { ms, delay = 0, ease, keep = 0 }) {
+      const trail = document.createElementNS(NS, "path");
+      trail.setAttribute("d", d);
+      trail.setAttribute("class", "trail");
+      const plane = document.createElementNS(NS, "use");
+      plane.setAttribute("href", "#dart");
+      plane.style.display = "none";
+      air.append(trail, plane);
+      const length = trail.getTotalLength();
+      const size = innerWidth < 820 ? 0.5 : 0.72;
+      trail.style.strokeDasharray = length;
+      trail.style.strokeDashoffset = length;
+      const start = performance.now() + delay;
+      requestAnimationFrame(function step(now) {
+        const t = Math.min(1, (now - start) / ms);
+        if (t < 0) return requestAnimationFrame(step);
+        const e =
+          ease === "in"
+            ? t ** 1.7
+            : ease === "out"
+              ? 1 - (1 - t) ** 1.9
+              : t * t * (3 - 2 * t);
+        const a = trail.getPointAtLength(Math.max(0, e * length - 1));
+        const b = trail.getPointAtLength(Math.min(length, e * length + 1));
+        const turn = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
+        plane.style.display = "";
+        plane.setAttribute(
+          "transform",
+          `translate(${b.x} ${b.y}) rotate(${turn}) scale(${size})`,
+        );
+        trail.style.strokeDashoffset = length - e * length;
+        if (t < 1) return requestAnimationFrame(step);
+        plane.remove();
+        const fade = trail.animate([{ opacity: 0.8 }, { opacity: keep }], {
+          duration: 2600,
+          fill: "forwards",
+        });
+        if (!keep) fade.onfinish = () => trail.remove();
+      });
+    }
+
+    // The board
+    const FIELDS = [
+      ["no", 2, 1, 1, 2],
+      ["task", 27, 4, 1, 1],
+      ["where", 8, 32, 4, 2],
+      ["status", 9, 41, 19, 2],
+    ];
+    const boards = [
+      {
+        name: "Departures",
+        ask: [
+          "You ask",
+          "",
+          "“Use Air. Fix the mobile menu, test the checkout flow and review the API changes.”",
+        ],
+        cols: ["Task", "Where"],
+        title: "One message, three cloud computers",
+        copy: "Your agent splits the work and gives each task its own cloud computer. Nothing starts until you approve.",
+        action: "Approve 3 computers",
+        after: [
+          "All three are working at the same time",
+          "Each agent has its own copy of your project, so they can’t get in each other’s way. Keep using your Mac while they work.",
+        ],
+        rows: [
+          ["Fix the mobile menu", "Cloud 01", "Waiting", "Working"],
+          ["Test the checkout flow", "Cloud 02", "Waiting", "Working"],
+          ["Review the API changes", "Cloud 03", "Waiting", "Working"],
+        ],
+        play() {
+          [0.22, 0.5, 0.78].forEach((at, k) =>
+            fly(false, at, { delay: 250 + k * 240, lift: k * 60 }),
+          );
+        },
+      },
+      {
+        name: "Departures",
+        ask: [
+          "You click",
+          "Hand off",
+          "at the top right of a chat, once the agent has finished.",
+        ],
+        cols: ["What moves", "To"],
+        title: "Move a chat to the cloud",
+        copy: "The whole conversation and your edits, even unfinished ones, move to a cloud computer. You carry on from there.",
+        action: "Hand off this chat",
+        after: [
+          "The chat now lives in the cloud",
+          "Keep talking to the same agent with the same history. The copy on your Mac becomes read-only, so there is only one live version.",
+        ],
+        pace: 900,
+        rows: [
+          ["The conversation", "Cloud 01", "On Mac", "In cloud"],
+          ["Edits in progress", "Cloud 01", "On Mac", "In cloud"],
+          ["What the agent does next", "Cloud 01", "On Mac", "In cloud"],
+        ],
+        play() {
+          fly(false, 0.72, { delay: 1900 });
+        },
+      },
+      {
+        name: "Arrivals",
+        ask: ["You click", "Save changes to Mac", "on a finished task in Air."],
+        cols: ["Task", "Changed"],
+        title: "Get the finished work back",
+        copy: "When a task is done, save its changes to your Mac. Air shows which files changed and leaves your project alone until you decide.",
+        action: "Save changes to Mac",
+        after: [
+          "A copy of the changes is on your Mac",
+          "Your project hasn’t changed yet. Ask your agent to explain the changes before you apply them.",
+        ],
+        pace: 900,
+        rows: [
+          ["Fix the mobile menu", "4 files", "Finished", "Saved"],
+          ["Test the checkout flow", "2 files", "Finished", "Saved"],
+          ["Review the API changes", "1 file", "Finished", "Saved"],
+        ],
+        play() {
+          [0.3, 0.5, 0.7].forEach((at, k) =>
+            fly(true, at, { ms: 2300, delay: k * 900 }),
+          );
+        },
+      },
+    ];
+    const title = cells($(".title"), 10);
+    const clock = cells($(".clock"), 5);
+    const rows = boards[0].rows.map(() => {
+      const el = document.createElement("div");
+      el.className = "row";
+      $(".rows").append(el);
+      const row = { el };
+      for (const [name, count, desk, phone, line] of FIELDS)
+        row[name] = cells(el, count, (c, k) => {
+          if (name === "status") c.classList.add("s");
+          c.style.setProperty("--d", desk + k);
+          c.style.setProperty("--m", phone + k);
+          c.style.setProperty("--r", line);
+        });
+      return row;
+    });
+    const tabs = [...document.querySelectorAll(".tabs button")];
+    const act = $(".act");
+    let current = boards[0],
+      done = false,
+      run = 0;
+    const cols = document.querySelectorAll(".cols span");
+    function announce(statuses, note = "") {
+      $(".sr").textContent =
+        current.rows
+          .map((r, k) => `${r[0]}, ${r[1]}, ${statuses[k]}`)
+          .join(". ") + note;
+    }
+    function caption([heading, text]) {
+      $(".caption h3").textContent = heading;
+      $(".caption p").textContent = text;
+    }
+    function show(k) {
+      current = boards[k];
+      done = false;
+      run++;
+      tabs.forEach((b, j) => b.setAttribute("aria-pressed", String(j === k)));
+      write(title, current.name);
+      const [who, button, words] = current.ask;
+      const chip = document.createElement("kbd");
+      chip.textContent = button;
+      $(".ask b").textContent = who;
+      $(".ask span").replaceChildren(...(button ? [chip, " "] : []), words);
+      cols[1].textContent = current.cols[0];
+      cols[2].textContent = current.cols[1];
+      current.rows.forEach(([task, where, status], j) => {
+        const row = rows[j],
+          delay = j * 110;
+        delete row.el.dataset.on;
+        write(row.no, "0" + (j + 1), delay);
+        write(row.task, task, delay);
+        write(row.where, where, delay);
+        write(row.status, status, delay);
+      });
+      caption([current.title, current.copy]);
+      act.textContent = current.action;
+      act.removeAttribute("data-done");
+      announce(current.rows.map((r) => r[2]));
+    }
+    tabs.forEach((b, k) => (b.onclick = () => show(k)));
+    act.onclick = () => {
+      if (done) return show(boards.indexOf(current));
+      done = true;
+      const mine = ++run,
+        board = current;
+      act.textContent = "Show it again";
+      act.dataset.done = "";
+      const last = board.rows.length - 1;
+      board.rows.forEach((r, j) => {
+        const land = () => {
+          if (mine !== run) return;
+          write(rows[j].status, r[3]);
+          rows[j].el.dataset.on = "";
+          if (j === last) caption(board.after);
+        };
+        if (still) land();
+        else setTimeout(land, j * (board.pace || 150));
+      });
+      board.play();
+      announce(
+        board.rows.map((r) => r[3]),
+        ". " + board.after.join(". "),
+      );
+    };
+
+    const time = () => write(clock, new Date().toTimeString().slice(0, 5));
+    time();
+    setInterval(time, 15000);
+    show(0);
+    if (!still && location.hash !== "#setup") {
+      const sky = air.getBoundingClientRect();
+      const W = sky.width;
+      const H = $(".board").getBoundingClientRect().top - sky.top;
+      launch(
+        `M-140 ${H * 0.62}C${W * 0.32} ${H * 0.6} ${W * 0.66} ${H * 0.3} ${W + 140} ${H * 0.16}`,
+        { ms: 3400, delay: 700, keep: 0.22 },
+      );
+    }
+  </script>
+</html>

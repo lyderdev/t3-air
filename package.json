@@ -1,0 +1,36 @@
+{
+  "name": "t3-air",
+  "version": "0.4.0",
+  "description": "Cloud workspaces for T3 Code",
+  "main": "server.mjs",
+  "scripts": {
+    "test": "node test.mjs",
+    "start": "node server.mjs",
+    "desktop": "node install.mjs",
+    "remove": "node install.mjs --remove",
+    "test:inference": "node test-inference.mjs",
+    "test:handoff": "node test-handoff.mjs",
+    "test:local": "node test-local.mjs",
+    "bundle": "node bundle.mjs",
+    "prestart": "node bundle.mjs",
+    "pretest": "node bundle.mjs",
+    "predesktop": "node bundle.mjs",
+    "test:cloud": "node test-cloud-auth.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "jsqr": "^1.4.0",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "modal": "^0.12.0",
+    "qrcode-generator": "^2.0.4",
+    "t3": "^0.1.17",
+    "zod": "^4.6.7"
+  }
+}

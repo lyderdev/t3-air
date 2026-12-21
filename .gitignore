@@ -1,0 +1,7 @@
+node_modules/
+.bin/
+.state/
+*.zip
+dist/
+
+launch/work/
